@@ -5,3 +5,19 @@ app = FastAPI()
 @app.get("/health")
 async def health():
     return {"message": "good and ok"}
+
+
+@app.get("/well")
+async def get_well() -> dict[str, str]:
+    """
+    Return all well data
+    """
+    well_data = {
+        "well_name": "S1",
+        "contractor_company": "Pertamina Hulu Mahakam",
+        "fluid_type": "Oil",
+        "status": "Producing",
+        "block": "Mahakam",
+    }
+    return well_data
+    
