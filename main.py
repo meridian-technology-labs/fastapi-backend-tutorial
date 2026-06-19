@@ -21,3 +21,15 @@ async def get_well() -> dict[str, str]:
     }
     return well_data
     
+
+@app.get("/well/{id}")
+def get_well_detail(id: str) -> dict[str, str]:
+    well_data = {
+        "id": id,
+        "well_name": "S1",
+        "contractor_company": "Pertamina Hulu Mahakam",
+        "fluid_type": "Oil",
+        "status": "Producing",
+        "block": "Mahakam",
+    }
+    return well_data
