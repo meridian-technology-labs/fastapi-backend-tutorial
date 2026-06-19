@@ -1,7 +1,6 @@
 from pydantic import BaseModel
 
-class WellRequest(BaseModel):
-    id: int
+class CreateWellRequest(BaseModel):
     well_name: str
     contractor_company: str
     fluid_type: str

@@ -1,6 +1,7 @@
 from typing import Any
 from fastapi import FastAPI, HTTPException, Depends
-from request import WellRequest
+from request import CreateWellRequest
+from response import CreateWellResponse
 from auth import get_auth_token
 from service import WellService
 
@@ -29,6 +30,6 @@ def get_well_detail(id: int) -> dict[str, Any]:
 
 
 @app.post("/well", status_code=201, dependencies=[Depends(get_auth_token)])
-def create_well(well: WellRequest) -> WellRequest:
+def create_well(well: CreateWellRequest) -> CreateWellResponse:
     result = WellService.create_well(well)
     return result
