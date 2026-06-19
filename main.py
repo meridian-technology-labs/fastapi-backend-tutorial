@@ -1,4 +1,5 @@
 from fastapi import FastAPI
+from pydantic import BaseModel
 
 app = FastAPI()
 
@@ -33,3 +34,17 @@ def get_well_detail(id: str) -> dict[str, str]:
         "block": "Mahakam",
     }
     return well_data
+
+class WellData(BaseModel):
+    id: int
+    well_name: str
+    contractor_company: str
+    fluid_type: str
+    status: str
+    block: str
+
+
+@app.post("/well", status_code=201)
+def create_well(well: WellData) -> WellData:
+    return well
+    
