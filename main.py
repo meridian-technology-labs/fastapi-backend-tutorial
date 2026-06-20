@@ -1,7 +1,8 @@
+from response import CreateWellResponse
 from typing import Any
 from fastapi import FastAPI, HTTPException, Depends
+from data import WELL_DATA
 from request import CreateWellRequest
-from response import CreateWellResponse
 from auth import get_auth_token
 from service import WellService
 
@@ -13,23 +14,48 @@ async def health():
 
 
 @app.get("/well", status_code=200, dependencies=[Depends(get_auth_token)])
-async def get_well() -> list[dict[str, Any]]:
+async def get_well() -> list[CreateWellResponse]:
     """
     Return all well data
     """
-    result = WellService.get_all_wells()
-    return result
+    results = WellService.get_all_wells()
+
+    response = [CreateWellResponse(
+        id=result.id,
+        well_name=result.well_name,
+        contractor_company=result.contractor_company,
+        fluid_type=result.fluid_type,
+        status=result.status,
+        block=result.block,
+    ) for result in results]
+    return response
     
 
 @app.get("/well/{id}", status_code=200, dependencies=[Depends(get_auth_token)])
-def get_well_detail(id: int) -> dict[str, Any]:
+def get_well_detail(id: int) -> CreateWellResponse:
     result = WellService.get_well_detail(id)
     if not result:
         raise HTTPException(status_code=404, detail="Well not found")
-    return result
+    response = CreateWellResponse(
+        id=result.id,
+        well_name=result.well_name,
+        contractor_company=result.contractor_company,
+        fluid_type=result.fluid_type,
+        status=result.status,
+        block=result.block,
+    )
+    return response
 
 
 @app.post("/well", status_code=201, dependencies=[Depends(get_auth_token)])
 def create_well(well: CreateWellRequest) -> CreateWellResponse:
     result = WellService.create_well(well)
-    return result
+    response = CreateWellResponse(
+        id=result.id,
+        well_name=result.well_name,
+        contractor_company=result.contractor_company,
+        fluid_type=result.fluid_type,
+        status=result.status,
+        block=result.block,
+    )
+    return response
